@@ -1,5 +1,9 @@
+from http import HTTPMethod
+
 from django.http import JsonResponse
 from django.shortcuts import render
+from rest_framework import status
+from rest_framework.decorators import action
 from rest_framework.generics import get_object_or_404
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -56,6 +60,23 @@ class PostView(APIView):
         post = get_object_or_404(Post, pk=pk)
         post.delete()
         return Response(status=204)
+
+
+
+class LikeView(APIView):
+    def get(self, request, pk):
+        post = get_object_or_404(Post, pk=pk)
+        if request.user in post.likes.all():
+            post.likes.remove(request.user)
+            post.like_count -= 1
+        else:
+            post.likes.add(request.user)
+            post.like_count += 1
+        post.save()
+        return Response(status=status.HTTP_200_OK)
+
+
+
 
 
 
