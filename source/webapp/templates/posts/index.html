@@ -7,6 +7,8 @@
 {% endblock %}
 
 {% block content %}
+
+
     {% if request.user.is_authenticated %}
 
         <div class="search-field" style="width: 200px; margin: 20px auto">
@@ -82,9 +84,6 @@
                                     <a href="{% url "webapp:like_post" post.pk %}" class="like svg"></a>
                                 </div>
                             {% endif %}
-
-
-
 
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                                 <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
