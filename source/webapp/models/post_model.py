@@ -8,10 +8,10 @@ from django.urls import reverse
 class Post(BaseModel):
     picture = models.ImageField(upload_to="post_pics", null=False, blank=True, verbose_name="Image")
     description = models.TextField(max_length=200, null=True, blank=True, verbose_name="Description")
-    author = models.ForeignKey("accounts.InstagramUser", on_delete=models.CASCADE, verbose_name="Author")
+    author = models.ForeignKey("accounts.InstagramUser", on_delete=models.CASCADE, blank=True, verbose_name="Author")
     like_count = models.IntegerField(default=0, verbose_name="Likes")
     comment_count = models.IntegerField(default=0, verbose_name="Comments")
-    likes = models.ManyToManyField('accounts.InstagramUser', related_name='post_liked', verbose_name="Likes")
+    likes = models.ManyToManyField('accounts.InstagramUser', related_name='post_liked', blank=True, verbose_name="Likes")
 
     class Meta:
         db_table = 'posts'
