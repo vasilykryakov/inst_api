@@ -2,21 +2,36 @@ from http import HTTPMethod
 
 from django.http import JsonResponse
 from django.shortcuts import render
-from rest_framework import status
+from rest_framework import status, permissions
 from rest_framework.decorators import action
 from rest_framework.generics import get_object_or_404
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.models import InstagramUser
+
 from api.srlz import PostSerializer
 from webapp.models import Post
 
 
 # Create your views here.
+class Permission(permissions.BasePermission):
+
+    def has_object_permission(self, request, view, obj):
+        print( view, obj)
+        if request.method == "PUT" or request.method == "PATCH" or request.method == "DELETE":
+            user = request.user
+            if obj.author_id == user.id:
+                return True
+            else:
+                return False
+        if request.method == "GET":
+            return True
+
 
 
 class LogoutView(APIView):
+
     def post(self, request, *args, **kwargs):
         user = request.user
         if user.is_authenticated:
@@ -26,6 +41,8 @@ class LogoutView(APIView):
 
 
 class PostView(APIView):
+    permission_classes =(Permission,)
+
     def get(self, request, *args, **kwargs):
         print()
         if kwargs.get('pk'):
@@ -38,11 +55,15 @@ class PostView(APIView):
 
     def post(self, request, *args, **kwargs):
         serializer = PostSerializer(data=request.data)
+
         if serializer.is_valid():
-            user = request.user
-            author = get_object_or_404(InstagramUser, pk=user.pk)
-            serializer.save(author=author)
-            return Response(serializer.data, status=201)
+            if request.user.is_authenticated:
+                user = request.user
+                print(user)
+                author = get_object_or_404(InstagramUser, pk=user.pk)
+                serializer.save(author=author)
+                return Response(serializer.data, status=201)
+            return Response({"status": "403 Forbidden"}, status=403)
         return Response(serializer.errors, status=400)
 
 
@@ -50,16 +71,20 @@ class PostView(APIView):
         post = get_object_or_404(Post, pk=kwargs.get('pk'))
         serializer = PostSerializer(data=request.data, instance=post)
         if serializer.is_valid():
-            user = request.user
-            author = get_object_or_404(InstagramUser, pk=user.pk)
-            serializer.save(author=author)
-            return Response(serializer.data, status=200)
+            if request.user == post.author:
+                serializer.save()
+                return Response(serializer.data, status=200)
+            return Response({"status": "403 Forbidden"}, status=403)
+        return Response(serializer.errors, status=400)
+
 
 
     def delete(self, request, pk, *args, **kwargs):
         post = get_object_or_404(Post, pk=pk)
-        post.delete()
-        return Response(status=204)
+        if request.user == post.author:
+            post.delete()
+            return Response({"status": "deleted"})
+        return Response({"status": "403 Forbidden"}, status=403)
 
 
 
