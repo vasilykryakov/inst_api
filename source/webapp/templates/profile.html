@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Статьи{% endblock %}
+{% block menu %}
+    <li class="nav-item">
+        <a class="nav-link" aria-current="page" href="{% url 'webapp:create_post' %}">New post</a>
+    </li>
+
+{% endblock %}
+
+{% block content %}
+
+    <div class="user-block">
+    <div class="user_pic">
+        <img class="user-picture" src="{{ user.picture.url }}" alt="user picture">
+    </div>
+
+    <div class="user-info">
+        <div class="row">
+            <h5 class="username">{{ user.username }}</h5>
+            <a href="{% url "accounts:profile_edit" user.pk %}" class="edit-btn">Редактировать профиль</a>
+        </div>
+        <div class="row">
+            <h5 class="nums">{{ user.posts }} публикаций</h5>
+            <h5 class="nums">{{ user.subscribers }} подписчиков</h5>
+            <h5 class="nums">{{ user.subscriptions }} подписки</h5>
+        </div>
+        <div class="row mb-5">
+            <h5 class="name">{{ user.first_name }}</h5>
+            <p class="self-info">
+                {{ user.user_info }}
+            </p>
+        </div>
+        {% if request.user.pk == user.pk %}
+
+        {% else %}
+            {% if is_subscription %}
+                <a href="{% url "webapp:subscribe" user.pk %}" class="btn btn-secondary p-2">Подписки</a>
+            {% else %}
+
+                <a href="{% url "webapp:subscribe" user.pk %}" class="btn btn-primary p-2">Подписаться</a>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    {% if posts %}
+        <div class="post-grid">
+            {% for post in posts %}
+                <a href="{% url 'webapp:post_detail' post.pk %}" class="post-link"><img class="picture"
+                                                                                        src="{{ post.picture.url }}"
+                                                                                        alt="picture"></a>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+
+
+
+{% endblock %}
+
+
+
+
+
+

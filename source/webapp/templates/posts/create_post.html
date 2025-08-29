@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Create Article{% endblock %}
+{% block content %}
+
+    <div class="container">
+        <h1>Create post</h1>
+        <form action="{% url 'webapp:create_post' %}" method="post" enctype="multipart/form-data">
+            {% include "partial/form.html" with button="Save" %}
+        </form>
+    </div>
+    
+{% endblock %}

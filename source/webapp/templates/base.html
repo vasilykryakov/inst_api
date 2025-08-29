@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'csss/style.css' %}"/>
+    <style>
+        {% block style %}
+            .svg:before,
+            .svg:after{
+            content: '';
+            width: 15px;
+            position: absolute;
+            background-color: ghostwhite;
+            height: 25px;
+            border-radius: 15px 15px 0 0;
+
+            }
+            .svg:before{
+                left: 30px;
+                top: 13px;
+                border-top: 2px solid black;
+                border-bottom: 2px solid black;
+                border-right: 2px solid black;
+                transform: rotate(45deg);
+            }
+            .svg:after{
+                left: 23px;
+                top: 13px;
+                border-top: 2px solid black;
+                border-left: 2px solid black;
+                border-bottom: 2px solid black;
+                transform: rotate(-45deg);
+            }
+
+            .icons{
+            position: relative;
+            }
+
+            .svg-red:before,
+            .svg-red:after{
+            content: '';
+            width: 15px;
+            position: absolute;
+            background-color: red;
+            height: 25px;
+            border-radius: 15px 15px 0 0;
+
+            }
+
+            .svg-red:before{
+                right: 30px;
+                top: 13px;
+                border-top: 2px solid black;
+                border-bottom: 2px solid black;
+                border-right: 2px solid black;
+                transform: rotate(45deg);
+            }
+
+            .svg-red:after{
+                right: 37px;
+                top: 13px;
+                border-top: 2px solid black;
+                border-left: 2px solid black;
+                border-bottom: 2px solid black;
+                transform: rotate(-45deg);
+            }
+
+            .like{
+
+                display: block;
+                height: 30px;
+                width: 30px;
+                margin-right: 20px;
+            }
+        {% endblock %}
+    </style>
+
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <svg style="width: 50px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+            | Instagram
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                {% block menu %}{% endblock %}
+                {% if not request.user.is_authenticated %}
+                    <a class="nav-link ms-auto" aria-current="page"
+                       href="{% url 'accounts:register' %}?next={{ request.get_full_path }}">Registration</a>
+                    <a class="nav-link ms-auto" aria-current="page"
+                       href="{% url 'accounts:login' %}?next={{ request.get_full_path }}">Log in</a>
+                {% else %}
+                {% endif %}
+                {% if request.user.is_authenticated %}
+                    <form action="{% url 'accounts:logout' %}?next={{ request.get_full_path }}" method="post">
+                        {% csrf_token %}
+                        <input class="nav-link" type="submit" value="Log out">
+                    </form>
+
+                {% else %}
+                {% endif %}
+            </ul>
+            <div style="margin-left: auto">
+                {% if request.user.is_authenticated %}
+                    <a class="nav-link" aria-current="page" href="{% url 'webapp:profile' user.pk %}">
+                        <svg class="profile-link" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                            <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                            <path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464l349.5 0c-8.9-63.3-63.3-112-129-112l-91.4 0c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304l91.4 0C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7L29.7 512C13.3 512 0 498.7 0 482.3z"/>
+                        </svg>
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+{{ request.user }}
+
+<div class="container">
+    {% block content %}
+
+    {% endblock %}
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+        integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+        crossorigin="anonymous"></script>
+
+<script src="{% static 'js_file.js' %}"></script>
+
+</body>
+</html>
