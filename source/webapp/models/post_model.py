@@ -11,6 +11,7 @@ class Post(BaseModel):
     author = models.ForeignKey("accounts.InstagramUser", on_delete=models.CASCADE, verbose_name="Author")
     like_count = models.IntegerField(default=0, verbose_name="Likes")
     comment_count = models.IntegerField(default=0, verbose_name="Comments")
+    likes = models.ManyToManyField('accounts.InstagramUser', related_name='post_liked', verbose_name="Likes")
 
     class Meta:
         db_table = 'posts'
@@ -18,16 +19,16 @@ class Post(BaseModel):
         verbose_name_plural = "posts"
 
 
-class Like_Post(models.Model):
-    post = models.ForeignKey('webapp.Post', related_name='post', on_delete=models.SET_NULL, null=True, verbose_name="Post")
-    user = models.ForeignKey("accounts.InstagramUser", related_name='liked', on_delete=models.SET_NULL, null=True, verbose_name='User')
-
-
-    def __str__(self):
-        return self.post, self.user
-
-
-    class Meta:
-        db_table = 'likes'
-        verbose_name = "like"
-        verbose_name_plural = "likes"
+#class Like_Post(models.Model):
+#    post = models.ForeignKey('webapp.Post', related_name='post_liked', on_delete=models.SET_NULL, null=True, verbose_name="Post")
+#    user = models.ForeignKey("accounts.InstagramUser", related_name='user_liked', on_delete=models.SET_NULL, null=True, verbose_name='User')
+#
+#
+#    def __str__(self):
+#        return self.post, self.user
+#
+#
+#    class Meta:
+#        db_table = 'likes'
+#        verbose_name = "like"
+#        verbose_name_plural = "likes"

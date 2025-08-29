@@ -69,14 +69,14 @@ class UserDetailView(DetailView):
     def get_context_data(self, **kwargs):
         subscriber = self.request.user
         user = get_object_or_404(InstagramUser, pk=self.kwargs['pk'])
-        #is_subscription = Subscribers.objects.filter(
-        #    Q(subscriber_user=subscriber) & Q(subscription_user=user))
+        is_subscription = Subscribers.objects.filter(
+            Q(subscriber_user=subscriber) & Q(subscription_user=user))
 
         context = super(UserDetailView, self).get_context_data(**kwargs)
         context['posts'] = Post.objects.filter(author=user)
 
-        #if is_subscription:
-        #    context["is_subscription"] = is_subscription
+        if is_subscription:
+            context["is_subscription"] = is_subscription
         return context
 
 
@@ -92,7 +92,7 @@ class UserUpdateView(UpdateView):
 def subscribe_user(request, pk):
     user = get_object_or_404(InstagramUser, pk=pk)
     subscriber = get_object_or_404(InstagramUser, pk=request.user.pk)
-    subscribtion = Subscribers.objects.filter(Q(subscriber_user=subscriber) & Q(subscription_user=user) & Q(is_subscription=True))
+    subscribtion = Subscribers.objects.filter(Q(subscriber_user=subscriber) & Q(subscription_user=user))
     if subscribtion:
         subscribtion.delete()
         subscriber.subscriptions -= 1
@@ -105,8 +105,6 @@ def subscribe_user(request, pk):
         subscriber.save()
         user.subscribers += 1
         user.save()
-        subscribtion.is_subscription = True
-        subscribtion.save()
     return HttpResponseRedirect(reverse('accounts:profile', kwargs={"pk": user.pk}))
 
 

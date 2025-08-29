@@ -15,11 +15,12 @@
     </div>
 
     <div class="user-info">
-
+    {% if request.user == user %}
         <div class="row">
             <h5 class="username">{{ user.username }}</h5>
             <a href="{% url "accounts:profile_edit" user.pk %}" class="edit-btn">Редактировать профиль</a>
         </div>
+    {% endif %}
 
         <div class="row">
             <h5 class="nums">{{ user.posts }} публикаций</h5>
@@ -32,9 +33,11 @@
                 {{ user.user_info }}
             </p>
         </div>
+
         {% if request.user.pk == user.pk %}
 
         {% else %}
+
 
             {% if is_subscription %}
                 <a href="{% url "accounts:subscribe" user.pk %}" class="btn btn-secondary p-2">Подписки</a>

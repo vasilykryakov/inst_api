@@ -1,4 +1,6 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import HttpResponseRedirect, JsonResponse
+from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from accounts.models import InstagramUser, Subscribers
 from webapp.forms import PostForm, SimpleSearchForm
@@ -8,7 +10,7 @@ from django.urls import reverse, reverse_lazy
 from django.shortcuts import redirect, get_object_or_404
 from django.db.models import Q
 
-from webapp.models.post_model import Like_Post
+
 
 
 class PostsView(ListView):
@@ -42,6 +44,8 @@ class PostsView(ListView):
 
 
     def get_context_data(self, **kwargs):
+
+
         context = super().get_context_data(**kwargs)
         context['search_form'] = SimpleSearchForm(self.request.GET)
         context['comment'] = self.comment
@@ -116,18 +120,35 @@ class PostDeleteView(DeleteView):
         return redirect('webapp:main')
 
 
-def put_like(request, pk):
-    post = get_object_or_404(Post, pk=pk)
-    user = get_object_or_404(InstagramUser, pk = request.user.pk)
-    is_liked = Like_Post.objects.filter(Q(user=user.pk) & Q(post=post.pk))
-    if not is_liked:
-        like = Like_Post.objects.create(user_id=user.id, post_id=post.id)
-        like.save()
-        post.like_count += 1
+
+class LikeView(LoginRequiredMixin, View):
+    def get(self, request, pk, *args, **kwargs):
+        post = get_object_or_404(Post, pk=pk)
+        if request.user in post.likes.all():
+            post.likes.remove(request.user)
+            post.like_count -= 1
+        else:
+            post.likes.add(request.user)
+            post.like_count += 1
         post.save()
         return JsonResponse({"pk": post.pk, "like_count": post.like_count})
-    else:
-        is_liked.delete()
-        post.like_count -= 1
-        post.save()
-        return JsonResponse({"pk": post.pk, "like_count": post.like_count})
+
+
+
+#def put_like(request, pk):
+#    post = get_object_or_404(Post, pk=pk)
+#    user = get_object_or_404(InstagramUser, pk = request.user.pk)
+
+
+    #is_liked = Like_Post.objects.filter(Q(user=user.pk) & Q(post=post.pk))
+    #if not is_liked:
+    #    like = Like_Post.objects.create(user_id=user.id, post_id=post.id)
+    #    like.save()
+    #    post.like_count += 1
+    #    post.save()
+    #    return JsonResponse({"pk": post.pk, "like_count": post.like_count})
+    #else:
+    #    is_liked.delete()
+    #    post.like_count -= 1
+    #    post.save()
+    #    return JsonResponse({"pk": post.pk, "like_count": post.like_count})

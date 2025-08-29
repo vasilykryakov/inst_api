@@ -6,8 +6,6 @@
 {% endblock %}
 
 {% block content %}
-{{ comments }}
-    {{ post.comments.all }}
     <div class="post">
         <div class="post-header">
             <img class="avatar-icon" src="{{ post.author.picture.url }}" alt="user picture">
@@ -83,7 +81,6 @@
 
             {% for comment in post.comments.all %}
                 <p>
-
                 {{ comment.author }} {{ comment.text }}
                 </p>
             {% endfor %}

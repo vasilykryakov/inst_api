@@ -9,9 +9,9 @@ async function makeRequest(url, method = 'GET') {
     }
 }
 
+
 async function onClick(event) {
     event.preventDefault();
-
     let link = event.target;
     let url = link.href;
     let data = await makeRequest(url);
@@ -22,12 +22,12 @@ async function onClick(event) {
     span.innerText = data.like_count + ' отметок "Нравится"';
 }
 
-
 function onLoad() {
     let links = document.getElementsByClassName('like');
     for (let link of links) {
         link.addEventListener('click', onClick)
-        console.log(link)
+
     }
 }
+
 window.addEventListener('load', onLoad);
