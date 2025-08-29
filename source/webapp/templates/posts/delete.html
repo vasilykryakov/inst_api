@@ -4,7 +4,7 @@
     <div class="post">
         <div class="post-header">
             <img class="avatar-icon" src="{{ post.author.picture.url }}" alt="user picture">
-            <a class="post-username" href="{% url 'webapp:profile' post.author.pk %}">{{ post.author }}</a>
+            <a class="post-username" href="{% url 'accounts:profile' post.author.pk %}">{{ post.author }}</a>
             <button style="border: none; margin-left: auto; padding: 0" type="button"
                     class="btn" data-bs-toggle="modal"
                     data-bs-target="#exampleModal">
@@ -51,10 +51,10 @@
         <div class="post-description">
             <p class="text" style="font-size: 15px; padding-left: 10px">
                 <a style="color: black;text-decoration: none ;font-weight: 700"
-                   href="{% url 'webapp:profile' post.author.pk %}">{{ post.author }}</a> {{ post.description }}
+                   href="{% url 'accounts:profile' post.author.pk %}">{{ post.author }}</a> {{ post.description }}
             </p>
         </div>
-        <h5 style="margin: 30px">Удолить?</h5>
+        <h5 style="margin: 30px">Удолить?)))</h5>
         <form method="post">
             {% csrf_token %}
             <div class="mb-5">

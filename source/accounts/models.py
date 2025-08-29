@@ -28,11 +28,13 @@ class InstagramUser(AbstractUser):
         verbose_name_plural = "Users"
 
 
+
+
+
+
 class Subscribers(models.Model):
     subscriber_user = models.ForeignKey("accounts.InstagramUser", related_name='subscriber', on_delete=models.SET_NULL, null=True,verbose_name='subscriber')
-
     subscription_user = models.ForeignKey("accounts.InstagramUser", related_name='subscription', on_delete=models.SET_NULL, null=True, verbose_name='subscription')
-
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Created at')
 
 

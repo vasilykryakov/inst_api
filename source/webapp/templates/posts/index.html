@@ -16,7 +16,7 @@
         {% if users %}
             {% for user in users %}
                 <a style="text-decoration: none; color: black; font-weight: 700"
-                   href="{% url 'webapp:profile' user.pk %}">
+                   href="{% url 'accounts:profile' user.pk %}">
                     <div class="post">
                         <div class="post-header">
                             <img class="avatar-icon" src="{{ user.picture.url }}" alt="user picture">

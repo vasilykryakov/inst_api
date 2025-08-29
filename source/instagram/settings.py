@@ -124,6 +124,12 @@ USE_TZ = True
 STATIC_URL = 'static/'
 MEDIA_URL = 'uploads/'
 
+LOGIN_REDIRECT_URL = 'webapp:main'
+LOGOUT_REDIRECT_URL = 'webapp:main'
+
+
+LOGIN_URL = 'accounts:login'
+LOGOUT_URL = 'accounts:logout'
 
 AUTH_USER_MODEL = 'accounts.InstagramUser'
 
